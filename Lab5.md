@@ -171,4 +171,19 @@ plt.show()
 ```
 We now plot the graph that shows the relation between position with time,
 ![Untitled](https://github.com/user-attachments/assets/1d3419bb-df6c-4cee-981d-731bb8c72e8f)
-The red dashed line is the analytic line and the blue solid line is the Euler solution
+The red dashed line is the analytic line and the blue solid line is the Euler solution.  The numerical solution presents a function with increasing amplitude.
+Then we can plot a graph showing the relation of total energy and time.
+```python
+# Your plot of energy vs time here
+plt.figure(figsize=(8, 6))
+plt.plot(time, 0.5 * k * position**2 + 0.5 * m * velocity**2, label="Total Energy")
+plt.xlabel("Time (s)")
+plt.ylabel("Energy")
+plt.title("Total Energy vs. Time")
+plt.legend()
+plt.grid()
+plt.show()
+```
+![Untitled](https://github.com/user-attachments/assets/16694ad7-d8e1-4612-ac06-a99908458f57)
+The total energy increases as time increases, instead of a constant value.
+
