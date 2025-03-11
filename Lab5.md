@@ -187,3 +187,100 @@ plt.show()
 ![Untitled](https://github.com/user-attachments/assets/16694ad7-d8e1-4612-ac06-a99908458f57)
 The total energy increases as time increases, instead of a constant value.
 
+Now, we will state the model solution with the Euler-Cromer Method.
+The Code is:
+```python
+# your euler_cromer_calculate
+
+def euler_cromer_calculate(time, position, velocity, m, k, dt):
+  """
+  description: Simulate the motion of a mass-spring system using the Euler-Cromer method.
+
+  parameters:
+  time (np.ndarray): Time array
+  position (np.ndarray): Position array
+  velocity (np.ndarray): Velocity array
+  k (float): Spring constant (N/m)
+  m (float): Mass (kg)
+  dt (float): Time step (s)
+  return:
+  np.ndarray: Time array
+  np.ndarray: Position array
+  np.ndarray: Velocity array
+  """
+  nsteps = len(time)
+  for i in range(1, nsteps):
+    acceleration = - (k / m) * position[i-1]
+    velocity[i] = velocity[i-1] + acceleration * dt
+    position[i] = position[i-1] + velocity[i] * dt
+    time[i] = time[i-1] + dt
+  return time, position, velocity
+# copy your main function cell from above
+# call euler_cromer_calculate instead of calculate
+x0 = A * np.cos(0)
+v0 = -A * omega * np.sin(0)
+
+# set the amplitude, mass and spring constant to the values from Part 1
+A = 0.044135
+m = 0.15
+k = omega**2*m
+
+# Enter the period you determined from Part 1
+T = 0.75
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 5x the period
+tmax = 5*T
+
+
+# call initialize
+time, position, velocity = initialize(x0, v0, tmax, dt)
+
+
+# call calculate
+time, position, velocity = euler_cromer_calculate(time, position, velocity, m, k, dt)
+
+# plot position versus time
+# set the figure size to (8,6)
+plt.figure(figsize=(8, 6))
+plt.plot(time, position, label="Numerical Solution", linestyle='-', color='b')
+analytic_position = A * np.cos(omega * time)
+plt.plot(time, analytic_position, label="Analytic Solution", linestyle='--', color='r')
+plt.xlabel("Time (s)")
+plt.ylabel("Position (m)")
+plt.title("Position vs. Time")
+plt.legend()
+plt.grid()
+plt.show()
+```
+![Untitled](https://github.com/user-attachments/assets/4304ca63-8b43-423e-ac6d-2c34c16cc61d)
+We can see the numerical solution and the analytic solution are the same, so the Euler-Cromer method is closer to the real case.
+Then is the energy,
+```python
+# copy your total energy vs time plot from above
+# but plot the output from the Euler-Cromer solution here
+plt.figure(figsize=(8, 6))
+plt.plot(time, 0.5 * k * position**2 + 0.5 * m * velocity**2, label="Total Energy")
+plt.xlabel("Time (s)")
+plt.ylabel("Energy")
+plt.title("Total Energy vs. Time")
+plt.legend()
+plt.grid()
+plt.show()
+```
+![Untitled](https://github.com/user-attachments/assets/4c3b02bf-6c31-4e3d-840c-2dad4113bb23)
+So the energy changing is small, around 0.01025.
+
+The last thing is that the plot is a graph that shows the relation between velocity and Position.
+```python
+plt.scatter(position, velocity, c=time)
+plt.xlabel("Position (m)")
+plt.ylabel("Velocity (m/s)")
+plt.title("Velocity vs. Position")
+plt.colorbar(label="Time (s)")
+plt.grid()
+plt.show()
+```
+![Untitled](https://github.com/user-attachments/assets/e0b60cf7-4638-478e-bbd1-6d79f416a303)
+From this graph, we can see that when the mass reaches the maximum position, the velocity is zero.  And the speed reaches the maximum value, when the potion of the mass is zero.
